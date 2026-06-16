@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  ollama-chatbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ollama-chatbot
+    ports:
+      - "5000:5000"       # Web UI
+      - "11434:11434"     # Ollama API
+    environment:
+      - CHATBOT_MODE=web  # 'web' for browser UI, 'cli' for terminal
+      - OLLAMA_HOST=0.0.0.0:11434
+    volumes:
+      - ollama_data:/root/.ollama   # Persist models between restarts
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          memory: 4G      # TinyLlama needs ~2GB RAM
+        reservations:
+          memory: 2G
+
+volumes:
+  ollama_data:
+    driver: local
