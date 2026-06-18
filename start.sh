@@ -47,14 +47,19 @@ echo "========================================="
 echo ""
 
 # Determine mode from environment variable
-MODE=${CHATBOT_MODE:-web}
+MODE=${CHATBOT_MODE:-serverless}
 
 if [ "$MODE" = "cli" ]; then
-    echo "🖥️  Running in CLI mode..."
+    echo "🖥️ Running in CLI mode..."
     python chatbot.py
-else
+
+elif [ "$MODE" = "web" ]; then
     echo "🌐 Running in Web mode..."
     python app.py
+
+else
+    echo "⚡ Running in RunPod Serverless mode..."
+    python handler.py
 fi
 
 # Cleanup

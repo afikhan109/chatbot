@@ -11,7 +11,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Set environment variables
 ENV PYTHONUNBUFFERED=1
 ENV OLLAMA_HOST=0.0.0.0:11434
-ENV CHATBOT_MODE=web
+ENV CHATBOT_MODE=serverless
 
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
@@ -46,6 +46,7 @@ RUN ollama serve & \
 # Copy application code
 COPY chatbot.py .
 COPY app.py .
+COPY handler.py .
 COPY start.sh .
 
 # Make startup script executable
@@ -58,8 +59,8 @@ EXPOSE 5000
 EXPOSE 11434
 
 # Health check
-HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
-    CMD curl -f http://localhost:5000/health || exit 1
+# HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+ #   CMD curl -f http://localhost:5000/health || exit 1
 
 # Start the application
 CMD ["./start.sh"]
